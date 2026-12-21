@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maverick Blue Chip Holdings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident trade house: calm, exact, industrial (Archivo expanded for display)
+   IDEA   the page behaves like the route ore travels: pit, conveyor, weighbridge, truck, City Deep
+   PICTURE an animated mine-site scene in the hero (stockpiles, conveyor dropping ore, haul truck on the road)
+   COLOUR  white ground, MBCH navy bands, blue support, green accent (the logo's own colours)
+   TYPE    Inter 800 display, Inter 400/600 text, matching the deck and signature
+   LAYOUT  full-bleed scene with title in its quiet sky corner; phone: title, scene, actions */
+:root{color-scheme:light;--navy:#0F2A66;--deep:#0A1F4D;--blue:#1A63C7;--green:#2C9A47;--gdk:#1E7A37;--mint:#E7F5EB;--sky:#E9F1FB;--ink:#16213A;--muted:#55657B;--line:#DCE4EF;--soft:#F5F8FC;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;color:var(--navy)}
+h1,h2,.disp{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:800}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lbl{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--green);margin-bottom:16px}
+.lbl::before{content:"";width:28px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--blue))}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:62ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.g{background:var(--green);color:#fff}.btn.g:hover{background:var(--gdk)}
+.btn.o{border-color:rgba(255,255,255,.5);color:#fff}.btn.o:hover{background:#fff;color:var(--navy)}
+.btn.n{background:var(--navy);color:#fff}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4 7h.01M4 12h.01M4 17h.01"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="18" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-4-1z"/><path d="M9 10.5c.5 2 2 3.5 4 4l1.2-1.2 2 .8-.5 1.6c-3.6.2-7.6-3.4-7.4-7.4l1.6-.5.8 2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 006 0zM18 8l-3 6a3 3 0 006 0z"/></symbol>
+</svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px;padding:0 max(5vw,16px);max-width:none}
+.nav img{height:44px;width:auto}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:10px 14px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:600;color:var(--navy);transition:background .2s}
+.nav ul a:hover,.nav ul a.on{background:var(--sky)}
+.nav .btn{min-height:44px;font-size:15px}
+.mtog{display:none;background:none;border:0;color:var(--navy);width:44px;height:44px;border-radius:12px;cursor:pointer}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--navy),var(--blue),var(--green))}
+@media(max-width:940px){.nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#fff;padding:12px max(5vw,16px) 20px;border-bottom:1px solid var(--line)}.nav ul.open{display:flex}.mtog{display:inline-flex;align-items:center;justify-content:center}.nav .btn{display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="#top" aria-label="Maverick Blue Chip Holdings, home"><img src="img/logo.png" alt="Maverick Blue Chip Holdings"></a>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#commodities">Commodities</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#delivery">Delivery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn g" href="#enquire">Request a quote</a>
+    <button class="mtog" id="mtog" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<style>
+.hero{position:relative;background:var(--deep);color:#fff;min-height:min(100svh,880px);overflow:hidden;display:flex;align-items:flex-start}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.tint{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,31,77,.88) 0%,rgba(10,31,77,.72) 38%,rgba(10,31,77,.25) 62%,rgba(10,31,77,0) 78%)}
+.hcopy{position:relative;z-index:2;max-width:720px;padding:clamp(48px,8vh,96px) max(5vw,16px) 40px}
+.hcopy h1{color:#fff;font-size:clamp(36px,4.3vw,60px);letter-spacing:-.015em}
+.hcopy p{font-size:clamp(17px,1.6vw,20px);color:#C9D6EE;margin-top:22px;max-width:46ch}
+.hact{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.chips span{padding:8px 14px;border-radius:6px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600;color:#E3EBF8}
+@media(max-width:700px){.tint{display:none}.hero{flex-direction:column;min-height:0}.scene{position:relative;height:300px;order:2}.hcopy{order:1;padding-bottom:28px}}
+</style>
+<header class="hero" id="top">
+  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1F4D"/><stop offset=".75" stop-color="#16408A"/><stop offset="1" stop-color="#2B64B8"/></linearGradient>
+      <linearGradient id="heap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4A63"/><stop offset="1" stop-color="#151C2A"/></linearGradient>
+      <linearGradient id="heap2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C3A52"/><stop offset="1" stop-color="#101724"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9CC3FF" stop-opacity=".55"/><stop offset="1" stop-color="#9CC3FF" stop-opacity="0"/></radialGradient>
+      <g id="truss"><path d="M0 0l20-14M20-14l20 14M0 0h40" stroke="#5B79AE" stroke-width="2" fill="none"/></g>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sk)"/>
+    <circle cx="1240" cy="430" r="320" fill="url(#sun)"/>
+    <g data-d="6"><path d="M0 610 C200 560 340 590 520 545 C700 500 860 560 1040 520 C1220 480 1400 540 1600 500 L1600 900 L0 900Z" fill="#1A3C7C"/></g>
+    <g data-d="12"><path d="M0 680 C260 640 420 670 640 630 C860 590 1060 650 1300 610 C1440 590 1530 610 1600 600 L1600 900 L0 900Z" fill="#14336D"/></g>
+    <g data-d="20">
+      <path d="M820 760 L1080 470 L1340 760Z" fill="url(#heap)"/>
+      <path d="M1080 470 L1340 760 L1180 760Z" fill="#0E1420" opacity=".55"/>
+      <path d="M1080 470 L960 610" stroke="#8FA6CC" stroke-width="3" opacity=".6"/>
+      <path d="M1240 760 L1400 590 L1580 760Z" fill="url(#heap2)"/>
+      <path d="M1400 590 L1580 760 L1470 760Z" fill="#0E1420" opacity=".5"/>
+      <path d="M560 760 L700 640 L840 760Z" fill="url(#heap2)"/>
+      <g id="gantry">
+        <path d="M420 760 L1076 476" stroke="#7E98C6" stroke-width="10" stroke-linecap="round"/>
+        <path d="M420 776 L1076 492" stroke="#3E5A8E" stroke-width="4"/>
+        <g id="trussrow"></g>
+        <path d="M640 760V666M820 760V588M980 760V520" stroke="#3E5A8E" stroke-width="6"/>
+        <rect x="1056" y="458" width="40" height="24" rx="4" fill="#2C9A47"/>
+      </g>
+      <g id="ore"></g>
+    </g>
+    <g data-d="30">
+      <rect x="0" y="760" width="1600" height="140" fill="#0B1C44"/>
+      <path d="M0 830 H1600" stroke="#4A6AA8" stroke-width="4" stroke-dasharray="40 30" id="lane"/>
+      <rect x="1360" y="742" width="150" height="18" rx="3" fill="#3E5A8E"/>
+      <g id="truck">
+        <rect x="0" y="-62" width="128" height="50" rx="6" fill="#1A63C7"/>
+        <path d="M0 -62 L128 -62 L118 -82 L8 -82Z" fill="#2B2F3A"/>
+        <rect x="132" y="-58" width="54" height="46" rx="8" fill="#2C9A47"/>
+        <rect x="150" y="-52" width="28" height="18" rx="3" fill="#BFE6CB"/>
+        <rect x="-4" y="-14" width="194" height="8" rx="3" fill="#0A1430"/>
+        <circle cx="30" cy="0" r="15" fill="#05091A"/><circle cx="30" cy="0" r="6" fill="#7E98C6"/>
+        <circle cx="90" cy="0" r="15" fill="#05091A"/><circle cx="90" cy="0" r="6" fill="#7E98C6"/>
+        <circle cx="164" cy="0" r="15" fill="#05091A"/><circle cx="164" cy="0" r="6" fill="#7E98C6"/>
+      </g>
+    </g>
+  </svg>
+  <div class="tint" aria-hidden="true"></div>
+  <div class="hcopy">
+    <h1>Commodities sourced at verified mines. Built for global buyers.</h1>
+    <p>High-grade chrome concentrate in 40/42 and 42/44 grades, and export-quality anthracite coal, for international buyers. Copper, sulphur, fertilizer and fly ash are available on request. You sign the supply contract directly with the mine.</p>
+    <div class="hact">
+      <a class="btn g" href="#enquire">Request a quote <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn o" href="#commodities">Explore commodities</a>
+    </div>
+    <div class="chips"><span>Procurement</span><span>Supply co‑ordination</span></div>
+  </div>
+</header>
+
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:start}
+.pill3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.pc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s;transform-style:preserve-3d}
+.pc:hover{border-color:var(--blue);box-shadow:0 14px 30px rgba(15,42,102,.10)}
+.pc .ib{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--navy);color:var(--navy);transition:border-color .25s,color .25s}
+.pc:hover .ib{border-color:var(--green);color:var(--green)}
+.pc h3{font-size:19px;margin-top:18px}
+.pc p{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.5}
+.aside{display:grid;gap:16px}
+.ph{border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:var(--navy)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.ph:hover img{transform:scale(1.05)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.st{border-radius:8px;padding:22px 24px;color:#fff;background:var(--navy)}
+.st:nth-child(2){background:var(--green)}
+.st b{display:block;font-size:clamp(40px,4vw,52px);font-weight:800;line-height:1}
+.st span{font-size:15px;opacity:.9}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.pill3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <div class="lbl">Who we are</div>
+      <h2>We put buyers in the room with the mine</h2>
+      <p class="lead">Maverick Blue Chip Holdings (Pty) Ltd works under mandate to facilitate direct mine contracts. We introduce international buyers to verified South African mines, then co-ordinate the negotiation, documentation and in-country logistics that get product moving.</p>
+      <a class="dl-pdf" href="MBCH-Company-Profile.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-file"/></svg>Download the company profile (PDF)</a>
+      <div class="pill3">
+        <div class="pc tilt"><div class="ib"><svg class="ic"><use href="#i-search"/></svg></div><h3>Procurement</h3><p>Sourcing product from verified mines to the buyer's specification.</p></div>
+        <div class="pc tilt"><div class="ib"><svg class="ic"><use href="#i-list"/></svg></div><h3>Supply co‑ordination</h3><p>Negotiation, documentation and commercial alignment.</p></div>
+      </div>
+    </div>
+    <div class="aside">
+      <div class="ph"><img src="img/chrome_hand.jpg" alt="Chrome concentrate held in a hand"></div>
+      <div class="stats">
+        <div class="st"><b data-count="6">6</b><span>commodity lines</span></div>
+        <div class="st"><b data-count="2">2</b><span>delivery options: FOT and DAP</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cx{background:var(--soft)}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.ctabs button{min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid var(--line);background:#fff;font:600 16px Inter,sans-serif;color:var(--navy);cursor:pointer;transition:all .2s}
+.ctabs button:hover{border-color:var(--blue)}
+.ctabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cpan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:460px}
+.cart{position:relative;background:var(--navy);overflow:hidden}
+.cart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-2%,-2%)}}
+.cart .sw{position:absolute;inset:0}
+.cart .tag{position:absolute;left:20px;top:20px;background:#fff;color:var(--navy);font-size:14px;font-weight:700;padding:8px 14px;border-radius:4px}
+.cbody{position:relative;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px;border-left:2px dashed var(--line)}
+.cbody::before,.cbody::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--soft)}
+.cbody::before{top:-13px}.cbody::after{bottom:-13px}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--muted)}
+.stamp{border:2px solid var(--green);color:var(--green);border-radius:8px;padding:4px 10px;font-weight:800;transform:rotate(-4deg);white-space:nowrap}
+.bars{width:120px;height:30px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px,var(--navy) 9px 10px,transparent 10px 13px);opacity:.75;flex:none}
+.cbody h3{font-size:clamp(28px,3vw,38px);font-weight:800}
+.cbody .d{color:var(--muted)}
+.seg{display:inline-flex;background:var(--sky);border-radius:8px;padding:4px;align-self:flex-start}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:5px;background:transparent;font:600 15px Inter,sans-serif;color:var(--navy);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec td{padding:11px 0;border-bottom:1px solid var(--line)}
+.spec td:last-child{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.spec td.m{color:var(--muted);font-weight:500;font-style:italic}
+.cfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.cfoot small{font-size:14px;color:var(--muted);flex:1 1 200px}
+.fade{animation:fd .45s ease}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:820px){.cpan{grid-template-columns:minmax(0,1fr)}.cart{height:240px}.cbody{border-left:0;border-top:2px dashed var(--line)}.cbody::before{left:-13px;top:-13px}.cbody::after{left:auto;right:-13px;top:-13px;bottom:auto}}
+</style>
+<section class="band cx" id="commodities">
+  <div class="wrap">
+    <div class="lbl">Our commodities</div>
+    <h2>Chrome and anthracite lead. Four more on request.</h2>
+    <p class="lead">Pick a commodity to pull up its spec sheet and delivery terms.</p>
+    <div class="ctabs" role="tablist" id="ctabs" aria-label="Commodities"></div>
+    <div class="cpan" id="cpan" role="tabpanel"></div>
+  </div>
+</section>
+
+<style>
+.proc{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding-top:24px}
+.rail{position:absolute;left:28px;right:28px;top:52px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--blue),var(--green));transition:width .15s linear}
+.tok{position:absolute;top:36px;width:38px;height:38px;margin-left:-19px;border-radius:6px;background:#fff;border:3px solid var(--green);box-shadow:0 6px 16px rgba(44,154,71,.35);display:flex;align-items:center;justify-content:center;color:var(--green);transition:left .15s linear;left:28px;z-index:2}
+.tok svg{width:20px;height:20px}
+.stn{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.stn .dot{width:62px;height:62px;border-radius:8px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:var(--navy);transition:all .3s;position:relative;z-index:1}
+.stn.on .dot{background:var(--navy);border-color:var(--navy);color:#fff}
+.stn h3{font-size:19px;margin-top:20px}
+.stn p{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.5}
+.pdet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.pbox{border-radius:10px;background:var(--navy);color:#fff;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.pbox b{font-size:15px;color:#7FD39A}
+.pbox h3{color:#fff;font-size:clamp(24px,2.6vw,32px)}
+.pbox p{color:#C9D6EE}
+.pimg{border-radius:10px;overflow:hidden;height:clamp(220px,24vw,300px);background:var(--deep)}
+.pimg img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:0;padding-left:84px}.rail{left:29px;right:auto;top:0;bottom:0;width:6px;height:auto}.rail i{width:100%!important;height:var(--h,0)}.tok{display:none}.stn .dot{position:absolute;left:-84px;top:0;width:60px;height:60px}.stn h3{margin-top:4px}.pdet{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="process">
+  <div class="wrap proc">
+    <div>
+      <div class="lbl">How it works</div>
+      <h2>Enquiry to first load in five steps</h2>
+    </div>
+    <div class="route" id="route">
+      <div class="rail"><i id="railfill"></i></div>
+      <div class="tok" id="tok"><svg class="ic"><use href="#i-truck"/></svg></div>
+    </div>
+    <div class="pdet">
+      <div class="pbox" id="pbox" aria-live="polite"></div>
+      <div class="pimg"><img id="pimg" src="img/chrome_conveyor.jpg" alt="Conveyor carrying ore"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cs{background:var(--deep);color:#fff}
+.cs h2{color:#fff}
+.cs .lead{color:#C9D6EE}
+.csg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.cl{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.cl li{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:#E3EBF8}
+.cl li span{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(127,211,154,.7);color:#7FD39A;display:flex;align-items:center;justify-content:center}
+.cl li span svg{width:18px;height:18px}
+.dg{position:relative;aspect-ratio:1.15/1}
+.dg svg{position:absolute;inset:0;width:100%;height:100%}
+.flow{stroke-dasharray:10 9;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-38}}
+.pulse{animation:pl 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pl{50%{transform:scale(1.04)}}
+@media(max-width:820px){.csg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cs" id="structure">
+  <div class="wrap csg">
+    <div>
+      <div class="lbl">Contracting structure</div>
+      <h2>You sign with the mine, not with us</h2>
+      <p class="lead">Maverick Blue Chip Holdings (Pty) Ltd acts under a mandate to facilitate the introduction, negotiation and transaction process.</p>
+      <ul class="cl">
+        <li><span><svg class="ic"><use href="#i-shield"/></svg></span>The offtake or supply contract is signed directly between the buyer and the mine.</li>
+        <li><span><svg class="ic"><use href="#i-pen"/></svg></span>Price is fixed only once that contract is signed.</li>
+        <li><span><svg class="ic"><use href="#i-truck"/></svg></span>We stay involved through negotiation, documentation and logistics in South Africa.</li>
+      </ul>
+    </div>
+    <div class="dg">
+      <svg viewBox="0 0 560 490" role="img" aria-label="Diagram: Maverick Blue Chip Holdings introduces the buyer and sources from the mine; buyer and mine sign a direct supply contract">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+        <path class="flow" d="M210 170 L130 300" stroke="#7FB0FF" stroke-width="3" fill="none"/>
+        <path class="flow" d="M350 170 L430 300" stroke="#7FB0FF" stroke-width="3" fill="none"/>
+        <text x="108" y="236" fill="#C9D6EE" font-size="15" font-family="Inter" text-anchor="middle">Introduction</text>
+        <text x="458" y="236" fill="#C9D6EE" font-size="15" font-family="Inter" text-anchor="middle">Sourcing</text>
+        <g class="pulse"><rect x="150" y="40" width="260" height="130" rx="22" fill="#fff"/></g>
+        <image href="img/logo.png" x="170" y="58" width="220" height="94"/>
+        <rect x="20" y="300" width="210" height="120" rx="22" fill="#1A63C7"/>
+        <text x="125" y="356" fill="#fff" font-size="26" font-weight="800" font-family="Inter" text-anchor="middle">Buyer</text>
+        <text x="125" y="384" fill="#D6E5FA" font-size="14" font-family="Inter" text-anchor="middle">International client</text>
+        <rect x="330" y="300" width="210" height="120" rx="22" fill="#2C9A47"/>
+        <text x="435" y="356" fill="#fff" font-size="26" font-weight="800" font-family="Inter" text-anchor="middle">Mine</text>
+        <text x="435" y="384" fill="#DDF2E2" font-size="14" font-family="Inter" text-anchor="middle">Verified SA producer</text>
+        <path d="M238 360 H322" stroke="#fff" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <rect x="190" y="440" width="180" height="38" rx="19" fill="rgba(255,255,255,.12)"/>
+        <text x="280" y="464" fill="#fff" font-size="14" font-weight="700" font-family="Inter" text-anchor="middle">Direct supply contract</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.dl{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.dmap{position:relative;border-radius:12px;background:var(--sky);padding:clamp(24px,4vw,48px) clamp(20px,4vw,56px);overflow:hidden}
+.dtrack{position:relative;height:120px}
+.dline{position:absolute;left:44px;right:44px;top:58px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--navy) 0 22px,transparent 22px 36px);opacity:.35}
+.dline.done{opacity:1;background:var(--navy)}
+.node{position:absolute;top:24px;display:flex;flex-direction:column;align-items:center;gap:8px;width:120px;margin-left:-60px;text-align:center}
+.node i{width:74px;height:74px;border-radius:10px;background:#fff;border:3px solid var(--navy);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.node.g i{border-color:var(--green);color:var(--green)}
+.node b{font-size:15px;color:var(--navy);white-space:nowrap}
+.dtruck{position:absolute;top:34px;left:44px;width:52px;height:52px;margin-left:-26px;border-radius:8px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(44,154,71,.35);transition:left 1.8s cubic-bezier(.6,.05,.3,1)}
+.dcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.dc{background:#fff;border-radius:10px;padding:22px 24px;border:1px solid var(--line)}
+.dc h3{font-size:19px}
+.dc ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px;line-height:1.7}
+@media(max-width:700px){.dcards{grid-template-columns:minmax(0,1fr)}.node{width:96px;margin-left:-48px}.node i{width:60px;height:60px}}
+</style>
+<section class="band" id="delivery">
+  <div class="wrap dl">
+    <div class="dhead">
+      <div><div class="lbl">Supply and delivery · South Africa only</div><h2>Collect at the mine yard, or we deliver to City Deep</h2></div>
+      <div class="seg" id="dseg"><button aria-pressed="true" data-m="fot">FOT · Free on Truck</button><button aria-pressed="false" data-m="dap">DAP · Delivered at Place</button></div>
+    </div>
+    <div class="dmap">
+      <div class="dtrack">
+        <div class="dline" id="dline"></div>
+        <div class="node" style="left:44px"><i><svg class="ic" style="width:30px;height:30px"><use href="#i-target"/></svg></i><b>Mine yard</b></div>
+        <div class="node g" style="left:calc(100% - 44px)"><i><svg class="ic" style="width:30px;height:30px"><use href="#i-pin"/></svg></i><b>City Deep, JHB</b></div>
+        <div class="dtruck" id="dtruck"><svg class="ic"><use href="#i-truck"/></svg></div>
+      </div>
+      <div class="dcards" id="dcards" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.adv{background:var(--soft)}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.ac{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;transition:transform .25s,border-color .25s}
+.ac:hover{transform:translateY(-4px);border-color:var(--green)}
+.ac .ib{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--navy);color:var(--navy);transition:border-color .25s,color .25s}
+.ac:hover .ib{border-color:var(--green);color:var(--green)}
+.ac h3{font-size:19px;margin-top:18px}
+.ac p{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.5}
+.price{margin-top:24px;display:flex;gap:20px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:10px;padding:26px 28px}
+.price .ib{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#fff}
+.price h3{color:#fff;font-size:19px}
+.price p{color:#C9D6EE;font-size:16px;margin-top:6px}
+@media(max-width:900px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.agrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band adv" id="why">
+  <div class="wrap">
+    <div class="lbl">Why work with us</div>
+    <h2>What buyers get</h2>
+    <div class="agrid" id="agrid"></div>
+    <div class="price">
+      <div class="ib"><svg class="ic"><use href="#i-scale"/></svg></div>
+      <div><h3>Why we quote at contract</h3><p>Pricing is market related and may change weekly due to variable costs such as mining, logistics and handling. Pricing can only be fixed once a formal supply contract is signed directly between the buyer and the mine.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.enq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+form{display:grid;gap:18px}
+.f label,.f legend{display:block;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:8px;padding:0}
+.f fieldset{border:0;margin:0;padding:0}
+.f input[type=text],.f select,.f textarea{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+.f textarea{min-height:96px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{margin:0;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--line);font-size:15px;font-weight:600;color:var(--navy);background:#fff;transition:all .2s}
+.opts input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.rng{display:flex;align-items:center;gap:16px}
+.rng input{flex:1;accent-color:var(--green);height:44px}
+.rng output{font-weight:800;color:var(--navy);font-size:20px;white-space:nowrap;min-width:9ch;text-align:right;font-variant-numeric:tabular-nums}
+.mail{position:sticky;top:96px;background:var(--deep);color:#fff;border-radius:12px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+.mail .to{font-size:14px;color:#9FB3D6}
+.mail .to b{color:#fff}
+.mail .sub{font-size:20px;font-weight:800;line-height:1.3}
+.mail pre{margin:0;white-space:pre-wrap;font:15px/1.65 Inter,sans-serif;color:#DCE6F5;background:rgba(255,255,255,.06);border-radius:8px;padding:18px;max-height:360px;overflow:auto}
+.mail .acts{display:flex;flex-wrap:wrap;gap:10px}
+.mail .btn.w{background:#fff;color:var(--navy)}
+.note{font-size:14px;color:#9FB3D6}
+@media(max-width:900px){.enq{grid-template-columns:minmax(0,1fr)}.mail{position:static}}
+</style>
+<section class="band" id="enquire">
+  <div class="wrap">
+    <div class="lbl">Enquiry builder</div>
+    <h2>Tell us what you need. The email writes itself.</h2>
+    <p class="lead">Pick the commodity, grade, tonnage and delivery point, then send it straight to the Trade and Commodities Desk.</p>
+    <div class="enq">
+      <form class="f" id="ef" autocomplete="on">
+        <fieldset><legend>I am a</legend><div class="opts" id="o-role">
+          <label><input type="radio" name="role" value="Buyer" checked><span>Buyer</span></label>
+          <label><input type="radio" name="role" value="Mine or supplier"><span>Mine or supplier</span></label>
+        </div></fieldset>
+        <div><label for="e-prod">Commodity</label><select id="e-prod"></select></div>
+        <fieldset><legend>Grade</legend><div class="opts" id="o-grade"></div></fieldset>
+        <div><label for="e-ton">Monthly tonnage</label><div class="rng"><input type="range" id="e-ton" min="1000" max="50000" step="1000" value="10000"><output id="o-ton" for="e-ton">10,000 mt</output></div></div>
+        <fieldset><legend>Delivery</legend><div class="opts" id="o-del">
+          <label><input type="radio" name="del" value="FOT (Free on Truck)" checked><span>FOT</span></label>
+          <label><input type="radio" name="del" value="DAP City Deep (Delivered at Place)"><span>DAP City Deep</span></label>
+        </div></fieldset>
+        <fieldset><legend>Contract</legend><div class="opts" id="o-dur">
+          <label><input type="radio" name="dur" value="Trial loads first"><span>Trial loads</span></label>
+          <label><input type="radio" name="dur" value="6 months"><span>6 months</span></label>
+          <label><input type="radio" name="dur" value="12 months" checked><span>12 months</span></label>
+          <label><input type="radio" name="dur" value="24 months"><span>24 months</span></label>
+        </div></fieldset>
+        <div><label for="e-co">Company name</label><input type="text" id="e-co" placeholder="Company (Pty) Ltd" autocomplete="organization"></div>
+        <div><label for="e-note">Anything else</label><textarea id="e-note" placeholder="Payment terms, inspection, timing"></textarea></div>
+      </form>
+      <div class="mail" aria-live="polite">
+        <div class="to">To <b>admin@mbch.co.za</b></div>
+        <div class="sub" id="m-sub"></div>
+        <pre id="m-body"></pre>
+        <div class="acts">
+          <a class="btn g" id="m-open" href="#"><svg class="ic"><use href="#i-mail"/></svg>Open in email</a>
+          <button class="btn w" id="m-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>Copy message</button>
+        </div>
+        <p class="note" id="m-note">If your email app doesn't open, copy the message and send it to admin@mbch.co.za.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{background:var(--deep);color:#fff}
+.ctg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.ct h2{color:#fff}
+.card{background:#fff;color:var(--ink);border-radius:12px;padding:clamp(24px,3vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.card img{width:clamp(140px,16vw,200px)}
+.card .inf{border-left:1px solid var(--line);padding-left:26px;display:grid;gap:12px}
+.card .inf b.t{font-size:14px;color:var(--green)}
+.card .inf a,.card .inf div{display:flex;gap:12px;align-items:flex-start;text-decoration:none;font-size:16px;color:var(--ink)}
+.card .inf a{font-weight:700;color:var(--navy)}
+.card .inf svg{color:var(--blue);margin-top:1px}
+.dl-pdf{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--green);padding-bottom:2px}
+.dl-pdf:hover{color:var(--green)}
+.wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:6px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 24px rgba(10,31,77,.18);transition:transform .2s,border-color .2s,color .2s}
+.wa:hover{transform:translateY(-2px);border-color:var(--green);color:var(--green)}
+.wa .ic{color:var(--green)}
+@media(max-width:520px){.wa span{display:none}.wa{padding:0;width:56px;justify-content:center}}
+footer{background:#071637;color:#9FB3D6;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-weight:700}
+@media(max-width:860px){.ctg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.card{grid-template-columns:minmax(0,1fr)}.card .inf{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}}
+</style>
+<section class="band ct" id="contact">
+  <div class="wrap ctg">
+    <div>
+      <div class="lbl">Let's talk</div>
+      <h2>Request a quote or share a mandate</h2>
+      <p class="lead" style="color:#C9D6EE">Tell us the product, grade, monthly tonnage, delivery point and contract duration, and the desk will come back to you.</p>
+      <div class="hact"><a class="btn g" href="#enquire">Build an enquiry <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn o" href="MBCH-Company-Profile.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-file"/></svg>Company profile</a></div>
+    </div>
+    <div class="card">
+      <img src="img/logo.png" alt="Maverick Blue Chip Holdings">
+      <div class="inf">
+        <b class="t">Trade and Commodities Desk</b>
+        <a href="mailto:admin@mbch.co.za"><svg class="ic"><use href="#i-mail"/></svg>admin@mbch.co.za</a>
+        <a href="tel:+27760600047"><svg class="ic"><use href="#i-phone"/></svg>+27 76 060 0047</a>
+        <div><svg class="ic"><use href="#i-pin"/></svg>Unit 2 Parson Ave, Voorbaai, Mossel Bay, South Africa</div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><span><b>Maverick Blue Chip Holdings (Pty) Ltd</b> · Global commodities, sustainable futures</span><span>© 2026 · All rights reserved</span></div>
+</footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* data */
+const C = [
+  {id:'chrome', name:'Chrome', title:'Chrome concentrate', img:'img/chrome_metal.jpg', tag:'Featured',
+   d:'Chrome concentrate from South African mines, supplied in two grades.', mode:'Grade',
+   sets:{'40/42':[['Cr₂O₃ (chromium oxide)','40 – 42%'],['Cr/Fe ratio','≥ 2.4'],['Moisture (typical)','≤ 1.0%'],['Size (typical)','0–10 mm / 0–1 mm']],
+         '42/44':[['Cr₂O₃ (chromium oxide)','42 – 44%'],['Cr/Fe ratio','On request'],['Moisture (typical)','On request'],['Size (typical)','0–10 mm / 0–1 mm']]},
+   foot:'FOT at the mine or DAP City Deep · size as per buyer\'s requirement', grades:['40/42','42/44']},
+  {id:'coal', name:'Coal & anthracite', title:'Anthracite coal', img:'img/coal_lumps.jpg', tag:'Featured',
+   d:'High-grade, export-quality anthracite from a South African colliery: high fixed carbon and low volatile matter for clean, efficient combustion.', mode:'Basis',
+   sets:{'As received':[['Total moisture','6 – 8%'],['Ash','9 – 13%'],['Volatile matter','5 – 8%'],['Fixed carbon','72 – 78%'],['Total sulphur','1.25 – 1.35%'],['Gross calorific value','24.7 – 27.0 MJ/kg'],['Net calorific value','23.2 – 26.2 MJ/kg'],['HGI','≈ 52 – 55']],
+         'Dry basis':[['Ash','9 – 15%'],['Volatile matter','5 – 6%'],['Fixed carbon','74 – 79%'],['Total sulphur','1.32%'],['Gross calorific value','27.0 – 30.5 MJ/kg']]},
+   foot:'FOT colliery or DAP City Deep · typical values', grades:['Anthracite']},
+  {id:'copper', name:'Copper', title:'Copper', col:'#9A4E2A', d:'Supplied from South African sources. Specifications and availability on enquiry.', grades:['As per spec sheet']},
+  {id:'sulphur', name:'Sulphur', title:'Sulphur', col:'#D9B21F', d:'Supplied from South African sources. Specifications and availability on enquiry.', grades:['As per spec sheet']},
+  {id:'fert', name:'Fertilizer', title:'Fertilizer', col:'#2C9A47', d:'Supplied from South African sources. Specifications and availability on enquiry.', grades:['As per spec sheet']},
+  {id:'ash', name:'Fly ash', title:'Fly ash', col:'#8D99AA', d:'Supplied from South African sources. Specifications and availability on enquiry.', grades:['As per spec sheet']}
+];
+const STEPS = [
+  ['Enquiry','Buyer shares product, grade, monthly volume and delivery point.','img/chrome_hand.jpg'],
+  ['Mine match','We connect the buyer with a verified South African mine.','img/coal_sunset.jpg'],
+  ['Negotiation & documents','We co-ordinate terms, documentation and compliance.','img/chrome_metal.jpg'],
+  ['Direct contract','Buyer signs the offtake or supply contract directly with the mine.','img/coal_lumps.jpg'],
+  ['Loading & delivery','Sampling, loading and weighbridge per mine procedures, then FOT or DAP.','img/truck.jpg']
+];
+const ADV = [
+  ['i-target','Direct mine access','South African origin, contracted straight with the producer.'],
+  ['i-shield','Verified supply','Introductions only to verified South African mines.'],
+  ['i-medal','Consistent grade & quality','Specifications, sampling and weighbridge per mine procedures.'],
+  ['i-truck','Structured logistics (SA)','FOT at the mine or DAP City Deep, Johannesburg.'],
+  ['i-globe','Built for export buyers','We work mainly with international clients buying South African supply.'],
+  ['i-leaf','Compliance built in','Compliance and quality checks form part of every introduction.']
+];
+const DEL = {
+  fot:[['Chrome · FOT mine yard',['Ex mine / mine yard','Grades 40/42 and 42/44 Cr₂O₃','Loading and weighbridge as per mine procedures']],
+       ['Anthracite · FOT colliery',['Ex mine / colliery yard','As per specification','Loading and weighbridge as per mine procedures']]],
+  dap:[['Chrome · DAP City Deep',['Delivered to City Deep, Johannesburg','Grades 40/42 and 42/44 Cr₂O₃','Includes logistics and delivery, as per agreed contract']],
+       ['Anthracite · DAP City Deep',['Delivered to City Deep, Johannesburg','As per agreed specification','Includes logistics and delivery, as per signed contract']]]
+};
+
+
+/* nav */
+const mt = $('#mtog'), menu = $('#menu');
+mt.addEventListener('click', () => { const o = menu.classList.toggle('open'); mt.setAttribute('aria-expanded', o); });
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); mt.setAttribute('aria-expanded', false); } });
+const links = [...menu.querySelectorAll('a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s => s && spy.observe(s));
+
+/* hero scene */
+const NS = 'http://www.w3.org/2000/svg';
+const tr = $('#trussrow');
+for (let i = 0; i < 15; i++) { const u = document.createElementNS(NS,'use'); const x = 430 + i * 43, y = 772 - i * 18.6; u.setAttribute('href','#truss'); u.setAttribute('transform',`translate(${x} ${y}) rotate(-23.4)`); tr.appendChild(u); }
+const oreG = $('#ore'), ore = [];
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+for (let i = 0; i < 26; i++) { const c = document.createElementNS(NS,'circle'); c.setAttribute('r', 3 + rnd() * 4); c.setAttribute('fill', rnd() > .5 ? '#9AA9C2' : '#5C6B85'); oreG.appendChild(c); ore.push({el:c, t:rnd(), v:.004 + rnd() * .004, dx:(rnd() - .5) * 440}); }
+const truck = $('#truck'); let tx = -260;
+const layers = [...document.querySelectorAll('#scene [data-d]')];
+let mx = 0, my = 0, cx = 0, cy = 0;
+$('.hero').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
+function frame() {
+  cx += (mx - cx) * .06; cy += (my - cy) * .06;
+  layers.forEach(g => { const d = +g.dataset.d; g.setAttribute('transform', `translate(${(-cx * d).toFixed(2)} ${(-cy * d * .4).toFixed(2)})`); });
+  ore.forEach(o => { o.t += o.v; if (o.t > 1) o.t = 0; const t = o.t; const x = 1080 + o.dx * t, y = 482 + 260 * t * t; o.el.setAttribute('cx', x); o.el.setAttribute('cy', Math.min(y, 470 + (Math.abs(x - 1080) * 1.1) + 10)); o.el.setAttribute('opacity', t < .9 ? 1 : (1 - t) * 10); });
+  tx += 1.6; if (tx > 1800) tx = -260; truck.setAttribute('transform', `translate(${tx} 812)`);
+  requestAnimationFrame(frame);
+}
+truck.setAttribute('transform','translate(520 812)'); tx = 360;
+ore.forEach(o => { o.el.setAttribute('cx', 1080); o.el.setAttribute('cy', 520); });
+if (!RM) requestAnimationFrame(frame);
+
+/* scroll progress */
+const prog = $('#prog');
+addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, {passive:true});
+
+/* tilt */
+if (!RM && matchMedia('(hover:hover)').matches) document.querySelectorAll('.tilt').forEach(el => {
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+
+/* counters */
+const cnt = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting || RM) return; const b = en.target, n = +b.dataset.count; let k = 0; const step = () => { k++; b.textContent = Math.min(n, Math.round(n * k / 30)); if (k < 30) requestAnimationFrame(step); }; b.textContent = 0; step(); cnt.unobserve(b); }), {threshold:.6});
+document.querySelectorAll('[data-count]').forEach(b => cnt.observe(b));
+
+/* commodities */
+let cur = 'chrome', set = null;
+const tabs = $('#ctabs'), pan = $('#cpan');
+tabs.innerHTML = C.map(c => `<button role="tab" id="t-${c.id}" aria-controls="cpan" aria-selected="${c.id === cur}" data-id="${c.id}">${esc(c.name)}</button>`).join('');
+function drawC() {
+  const c = C.find(x => x.id === cur);
+  pan.setAttribute('aria-labelledby', 't-' + c.id);
+  const keys = c.sets ? Object.keys(c.sets) : [];
+  if (c.sets && !keys.includes(set)) set = keys[0];
+  const art = c.img ? `<img src="${c.img}" alt="${esc(c.title)}">` : `<div class="sw" style="background:radial-gradient(circle at 30% 30%,${c.col}cc,${c.col} 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 12px,transparent 12px 24px);background-blend-mode:multiply"></div>`;
+  const rows = c.sets ? c.sets[set].map(r => `<tr><td>${r[0]}</td><td class="${r[1] === 'On request' ? 'm' : ''}">${r[1]}</td></tr>`).join('') : '';
+  pan.innerHTML = `<div class="cart">${art}${c.tag ? `<span class="tag">${c.tag}</span>` : ''}</div>
+  <div class="cbody fade"><div class="thead"><span>Spec sheet · ${esc(c.name)}</span><span class="stamp">${c.sets ? 'Typical values' : 'On enquiry'}</span></div><h3>${esc(c.title)}</h3><p class="d">${esc(c.d)}</p>
+  ${c.sets ? `<div class="seg" role="group" aria-label="${c.mode}">${keys.map(k => `<button aria-pressed="${k === set}" data-set="${k}">${c.mode === 'Grade' ? 'Grade ' : ''}${k}</button>`).join('')}</div><table class="spec">${rows}</table>` : ''}
+  <div class="cfoot"><span class="bars" aria-hidden="true"></span><small>${c.foot ? esc(c.foot) : 'Ask the desk for a current spec sheet'}</small><a class="btn n" href="#enquire" data-pick="${c.id}">Enquire about ${esc(c.name.toLowerCase())}</a></div></div>`;
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.id; set = null; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b)); drawC(); });
+tabs.addEventListener('keydown', e => { if (!['ArrowRight','ArrowLeft'].includes(e.key)) return; const bs = [...tabs.children]; let i = bs.findIndex(x => x.dataset.id === cur); i = (i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length; bs[i].focus(); bs[i].click(); });
+pan.addEventListener('click', e => {
+  const s = e.target.closest('[data-set]'); if (s) { set = s.dataset.set; drawC(); return; }
+  const p = e.target.closest('[data-pick]'); if (p) { $('#e-prod').value = p.dataset.pick; fillGrades(); build(); }
+});
+drawC();
+
+/* process */
+const route = $('#route');
+route.insertAdjacentHTML('beforeend', STEPS.map((s, i) => `<button class="stn" data-i="${i}"><div class="dot">${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p></button>`).join(''));
+const stns = [...route.querySelectorAll('.stn')], tok = $('#tok'), fill = $('#railfill');
+let pinned = -1;
+function showStep(i) {
+  stns.forEach((s, k) => s.classList.toggle('on', k <= i));
+  $('#pbox').innerHTML = `<b>Step ${i + 1} of 5</b><h3>${STEPS[i][0]}</h3><p>${STEPS[i][1]}</p>`;
+  const im = $('#pimg'); if (im.getAttribute('src') !== STEPS[i][2]) { im.src = STEPS[i][2]; im.alt = STEPS[i][0]; }
+}
+function procScroll() {
+  const r = route.getBoundingClientRect(), vh = innerHeight;
+  let p = (vh * .75 - r.top) / (r.height + vh * .3); p = Math.max(0, Math.min(1, p));
+  const w = route.clientWidth - 56;
+  fill.style.width = (p * 100) + '%'; route.style.setProperty('--h', (p * 100) + '%');
+  tok.style.left = (28 + p * w) + 'px';
+  if (pinned < 0) showStep(Math.min(4, Math.floor(p * 5)));
+}
+stns.forEach(s => s.addEventListener('click', () => { pinned = +s.dataset.i; showStep(pinned); }));
+addEventListener('scroll', procScroll, {passive:true}); addEventListener('resize', procScroll);
+showStep(0); procScroll();
+
+/* delivery */
+let dm = 'fot';
+function drawD() {
+  document.querySelectorAll('#dseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === dm));
+  $('#dtruck').style.left = dm === 'fot' ? '44px' : 'calc(100% - 44px)';
+  $('#dline').classList.toggle('done', dm === 'dap');
+  $('#dcards').innerHTML = DEL[dm].map(c => `<div class="dc fade"><h3>${c[0]}</h3><ul>${c[1].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+$('#dseg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dm = b.dataset.m; drawD(); } });
+drawD();
+
+/* advantages */
+$('#agrid').innerHTML = ADV.map(a => `<div class="ac"><div class="ib"><svg class="ic"><use href="#${a[0]}"/></svg></div><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
+
+/* enquiry builder */
+const prod = $('#e-prod');
+prod.innerHTML = C.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('');
+function fillGrades() {
+  const c = C.find(x => x.id === prod.value);
+  $('#o-grade').innerHTML = c.grades.map((g, i) => `<label><input type="radio" name="grade" value="${esc(g)}" ${i === 0 ? 'checked' : ''}><span>${esc(g)}</span></label>`).join('');
+}
+const val = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || '';
+function build() {
+  const c = C.find(x => x.id === prod.value), ton = +$('#e-ton').value, co = $('#e-co').value.trim(), note = $('#e-note').value.trim(), role = val('role');
+  const tons = ton.toLocaleString('en-ZA').replace(/ /g, ',') + ' mt';
+  $('#o-ton').textContent = tons;
+  const g = val('grade'), gtxt = g && g !== 'As per spec sheet' && g !== 'Anthracite' ? ' ' + g : '';
+  const sub = `${role === 'Buyer' ? 'Enquiry' : 'Supply offer'}: ${c.title}${gtxt}, ${tons} per month`;
+  const body = `Dear Trade and Commodities Desk,\n\n${role === 'Buyer' ? 'We would like to enquire about' : 'We would like to offer'} the following:\n\nCommodity: ${c.title}\nGrade: ${g}\nMonthly tonnage: ${tons}\nDelivery: ${val('del')}\nContract: ${val('dur')}${note ? `\n\nNotes: ${note}` : ''}\n\nPlease let us know the next steps.\n\nKind regards,\n${co || '[Your name and company]'}`;
+  $('#m-sub').textContent = sub; $('#m-body').textContent = body;
+  $('#m-open').href = `mailto:admin@mbch.co.za?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+}
+fillGrades(); build();
+$('#ef').addEventListener('input', build);
+$('#ef').addEventListener('change', e => { if (e.target === prod) fillGrades(); build(); });
+$('#ef').addEventListener('submit', e => e.preventDefault());
+$('#m-copy').addEventListener('click', async () => {
+  const t = `To: admin@mbch.co.za\nSubject: ${$('#m-sub').textContent}\n\n${$('#m-body').textContent}`;
+  try { await navigator.clipboard.writeText(t); $('#m-note').textContent = 'Copied. Paste it into a new email to admin@mbch.co.za.'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents($('#m-body')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#m-note').textContent = 'Message selected: press Ctrl or Cmd + C to copy it.'; }
+});
+}
+</script>
+</body>
+</html>
